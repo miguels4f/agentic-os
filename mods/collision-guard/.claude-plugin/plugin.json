@@ -1,0 +1,41 @@
+{
+  "name": "collision-guard",
+  "version": "0.1.1",
+  "description": "Asks before editing a file another of your Claude Code sessions changed recently: continue, move to a worktree, or cancel.",
+  "author": {
+    "name": "agentic-os"
+  },
+  "license": "MIT",
+  "userConfig": {
+    "windowMinutes": {
+      "type": "number",
+      "title": "Collision window (minutes)",
+      "description": "An edit counts as a collision when another session changed the same file within this many minutes.",
+      "default": 30,
+      "min": 1,
+      "max": 1440
+    },
+    "tools": {
+      "type": "string",
+      "title": "Guarded tools",
+      "description": "Comma-separated tools whose file edits are recorded and checked.",
+      "default": "Edit,Write,NotebookEdit"
+    },
+    "headlessAction": {
+      "type": "string",
+      "title": "When nobody can be asked",
+      "description": "What to do on a collision in a session with nobody at the prompt (claude -p, SDK, scheduled runs): deny the edit and tell the model to use a worktree, or allow it.",
+      "options": [
+        "deny",
+        "allow"
+      ],
+      "default": "deny"
+    },
+    "includeEndedSessions": {
+      "type": "boolean",
+      "title": "Count sessions that already ended",
+      "description": "Also warn about edits made by sessions that have since closed. Off: only sessions still open count.",
+      "default": false
+    }
+  }
+}

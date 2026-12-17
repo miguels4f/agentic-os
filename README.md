@@ -41,6 +41,7 @@ needs that plugin and an agent app; everything else works in any browser.
 | [`skills/`](skills/) | 16 general-purpose skills (list below) | Recommended |
 | [`bin/local-ci`](bin/local-ci) | Runs your project's checks (tests, lint, type check, leak scan) on your machine before you push | Optional |
 | [`third-party/`](third-party/) | Links to excellent tools by other people, and a script that installs them from their own source | Optional |
+| [`mods/`](mods) | Two Claude Code mods: `collision-guard` (asks before editing a file another of your sessions just changed) and `cache-keeper` (context, plan limits and prompt-cache meter, plus a one-press handoff to a clean session) | Optional, Claude Code only |
 | [`wilfred/`](wilfred/) | The Wilfred engine (Python, macOS) | Optional, for bigger builds |
 | [`docs/map.html`](docs/map.html) | Interactive map of everything in this kit | Open it first |
 | [`docs/guide.md`](docs/guide.md) | How to use all of this with Codex, Claude Code and Cursor | Read once |
@@ -109,6 +110,18 @@ The kit recommends: **superpowers**, **caveman**, **impeccable**, Anthropic's **
 **floorplan**, **hyperresearch**, OpenAI's **codex-plugin-cc**, **ECC**, plus the
 **shaping-skills** and **pdf-to-markdown** skills. Their files are *not* copied here: see
 [`third-party/README.md`](third-party/README.md) for links, licences and the installer.
+
+## Claude Code mods
+
+[`mods/`](mods) holds two small mods for Claude Code 2.1.287 or newer. This repository is also a plugin marketplace:
+
+```
+/plugin marketplace add miguels4f/agentic-os
+/plugin install collision-guard --marketplace miguels4f/agentic-os
+/plugin install cache-keeper --marketplace miguels4f/agentic-os
+```
+
+Each mod has its own README. They are maintained by hand, not by the weekly update below.
 
 ## Wilfred
 

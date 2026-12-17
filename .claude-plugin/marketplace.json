@@ -1,0 +1,21 @@
+{
+  "name": "agentic-os",
+  "owner": {
+    "name": "agentic-os"
+  },
+  "metadata": {
+    "description": "Claude Code mods from the agentic-os kit."
+  },
+  "plugins": [
+    {
+      "name": "collision-guard",
+      "source": "./mods/collision-guard",
+      "description": "Asks before editing a file another of your Claude Code sessions changed in the last 30 minutes: continue, move to a worktree, or cancel."
+    },
+    {
+      "name": "cache-keeper",
+      "source": "./mods/cache-keeper",
+      "description": "Context, plan limits and cost beside the prompt; warns before the prompt cache expires; one-press handoff to a clean session."
+    }
+  ]
+}

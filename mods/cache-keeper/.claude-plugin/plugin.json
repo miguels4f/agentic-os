@@ -1,0 +1,57 @@
+{
+  "name": "cache-keeper",
+  "version": "0.1.1",
+  "description": "Shows context use, plan limits and session cost, warns before the prompt cache expires, and hands the session off to a clean one.",
+  "author": {
+    "name": "agentic-os"
+  },
+  "license": "MIT",
+  "userConfig": {
+    "cacheTtl": {
+      "type": "string",
+      "title": "Prompt cache lifetime",
+      "description": "How long the prompt cache lives after the last request. Subscriptions normally get 1h; usage overage or API keys get 5m. Learned automatically after a model switch.",
+      "options": [
+        "1h",
+        "5m"
+      ],
+      "default": "1h"
+    },
+    "cacheWarnMinutes": {
+      "type": "number",
+      "title": "Warn before the cache expires (minutes)",
+      "description": "How many minutes before expiry to warn. Capped at half the cache lifetime.",
+      "default": 5,
+      "min": 1,
+      "max": 30
+    },
+    "contextWarnPercent": {
+      "type": "number",
+      "title": "Context warning (%)",
+      "description": "Warn once when the context window is this full.",
+      "default": 80,
+      "min": 10,
+      "max": 100
+    },
+    "rateWarnPercent": {
+      "type": "number",
+      "title": "Plan limit warning (%)",
+      "description": "Warn once per window when a plan limit (5 hours, 7 days) reaches this percentage.",
+      "default": 80,
+      "min": 10,
+      "max": 100
+    },
+    "showMeter": {
+      "type": "boolean",
+      "title": "Show the meter beside the prompt",
+      "description": "Adds a short context, limits and cache label to the mode labels under the prompt.",
+      "default": true
+    },
+    "handoffFolder": {
+      "type": "string",
+      "title": "Handoff folder",
+      "description": "Absolute folder where handoff summaries are saved. Empty: ~/.claude/handoffs.",
+      "default": ""
+    }
+  }
+}
